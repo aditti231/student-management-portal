@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Registrar &mdash; Student Management Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="drawer-rail" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Office of the Registrar &middot; Est. 2024</p>
+      <h1>The Ledger</h1>
+      <p class="tagline">Student records, course rolls &amp; enrollment, kept in order.</p>
+    </div>
+  </header>
+
+  <nav class="catalog-tabs" aria-label="Sections">
+    <button class="tab active" data-target="students">
+      <span class="tab-index">01</span>
+      <span class="tab-label">Students</span>
+    </button>
+    <button class="tab" data-target="courses">
+      <span class="tab-index">02</span>
+      <span class="tab-label">Courses</span>
+    </button>
+    <button class="tab" data-target="enrollments">
+      <span class="tab-index">03</span>
+      <span class="tab-label">Enrollment</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- STATUS BANNER -->
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- ================= STUDENTS ================= -->
+    <section id="students" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Student Directory</h2>
+          <p class="panel-sub">Every learner on file, indexed by surname.</p>
+        </div>
+        <button class="btn btn-primary" id="newStudentBtn">+ New Card</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="studentSearch" placeholder="Search name, ID, or email&hellip;" />
+        <select id="studentStatusFilter">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="graduated">Graduated</option>
+        </select>
+      </div>
+
+      <div class="card-index" id="studentList"><!-- rendered by app.js --></div>
+    </section>
+
+    <!-- ================= COURSES ================= -->
+    <section id="courses" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Course Catalog</h2>
+          <p class="panel-sub">Every course offered, by department.</p>
+        </div>
+        <button class="btn btn-primary" id="newCourseBtn">+ New Card</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="courseDeptFilter" placeholder="Filter by department&hellip;" />
+      </div>
+
+      <div class="card-index" id="courseList"></div>
+    </section>
+
+    <!-- ================= ENROLLMENT ================= -->
+    <section id="enrollments" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Enrollment Roll</h2>
+          <p class="panel-sub">Who is signed up for what, and their standing.</p>
+        </div>
+        <button class="btn btn-primary" id="newEnrollmentBtn">+ Enroll Student</button>
+      </div>
+
+      <table class="ledger-table" id="enrollmentTable">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Grade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="enrollmentBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ================= MODAL (shared) ================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">New Entry</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <p>Student Management Web Portal &middot; Node.js + Express + MongoDB &middot; REST API</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
