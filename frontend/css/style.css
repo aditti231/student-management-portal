@@ -293,6 +293,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 2.4rem 1.5rem 4rem; }
   padding: 1rem;
   z-index: 50;
 }
+.modal-backdrop[hidden] {
+  display: none;
+}
 .modal-card {
   background: var(--paper-card);
   border-radius: 10px;

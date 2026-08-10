@@ -361,6 +361,9 @@ $('#modalClose').addEventListener('click', closeModal);
 $('#modalBackdrop').addEventListener('click', (e) => {
   if (e.target.id === 'modalBackdrop') closeModal();
 });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('#modalBackdrop').hidden) closeModal();
+});
 
 // ================= Utilities =================
 function debounce(fn, delay) {
